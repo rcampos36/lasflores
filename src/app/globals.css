@@ -1969,7 +1969,7 @@ html[data-project-boot="true"] body {
 
 .project-page__main {
   padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 4vw, 3rem)
-    clamp(2rem, 5vh, 3.5rem);
+    calc(clamp(2rem, 5vh, 3.5rem) + 4.5rem);
 }
 
 .project-page__intro {
@@ -2078,6 +2078,89 @@ html[data-project-boot="true"] body {
 
 .project-page__media--gallery {
   margin-top: clamp(2.5rem, 7vh, 5rem);
+}
+
+.project-page__pager {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-page[data-pager="visible"][data-boot="done"] .project-page__pager {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.project-page__pager-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: transparent;
+}
+
+.project-page__pager-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #0a0a0c;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.project-page__pager-btn:hover,
+.project-page__pager-btn:focus-visible {
+  transform: scale(1.08);
+  outline: none;
+}
+
+.project-page__pager-btn.is-disabled {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.project-page__pager-icon {
+  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.project-page__pager-btn--close .project-page__pager-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-page__pager {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+
+  .project-page[data-pager="visible"] .project-page__pager {
+    transform: none;
+  }
+
+  .project-page__pager-btn {
+    transition: none;
+  }
 }
 
 .project-page__overview {

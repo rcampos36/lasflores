@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { BrandWordmark } from "@/components/brand-wordmark";
 import { LanguageToggle } from "@/components/language-toggle";
 import { LocaleProvider, useLocale } from "@/components/locale-provider";
@@ -16,21 +16,59 @@ import {
   projectImageAlt,
   projectOverviewParagraphs,
   projectOverviewTitle,
+  projectPath,
   projectRoles,
   projectTags,
 } from "@/lib/i18n";
-import { clearProjectBootOverlay } from "@/lib/project-boot";
+import { armProjectBoot, clearProjectBootOverlay } from "@/lib/project-boot";
 
 type BootPhase = "hold" | "exit" | "done";
 
 /* Match home splash timing */
 const BOOT_HOLD_MS = 2200;
 const BOOT_EXIT_MS = 1400;
+const SCROLL_NAV_THRESHOLD = 48;
 
 type ProjectPageProps = {
   content: SiteContent;
   project: Project;
 };
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="project-page__pager-icon">
+      <path
+        d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function ChevronIcon({ direction }: { direction: "prev" | "next" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="project-page__pager-icon"
+      style={{
+        transform: direction === "prev" ? "scaleX(-1)" : undefined,
+      }}
+    >
+      <path
+        d="M9.5 5.5L16 12L9.5 18.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function ProjectPage({ content, project }: ProjectPageProps) {
   return (
@@ -41,10 +79,11 @@ export function ProjectPage({ content, project }: ProjectPageProps) {
 }
 
 function ProjectPageInner({ content, project }: ProjectPageProps) {
-  const { brand, menu, listing } = content;
+  const { brand, menu, listing, projects } = content;
   const { locale, copy } = useLocale();
   const [bootPhase, setBootPhase] = useState<BootPhase>("hold");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pagerVisible, setPagerVisible] = useState(false);
   const tags = projectTags(project, locale);
   const imageAlt = projectImageAlt(project, locale);
   const ctaLabel = projectCta(project, locale);
@@ -55,6 +94,16 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
   const overviewParagraphs = projectOverviewParagraphs(project, locale);
   const hasOverview = Boolean(overviewTitle || overviewParagraphs.length || roles.length);
   const gallery = project.gallery ?? [];
+
+  const { prevProject, nextProject } = useMemo(() => {
+    const index = projects.findIndex((item) => item.id === project.id);
+    if (index < 0 || projects.length < 2) {
+      return { prevProject: null, nextProject: null };
+    }
+    const prev = projects[(index - 1 + projects.length) % projects.length];
+    const next = projects[(index + 1) % projects.length];
+    return { prevProject: prev, nextProject: next };
+  }, [projects, project.id]);
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,10 +148,20 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
     }
   }, [bootPhase]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setPagerVisible(window.scrollY > SCROLL_NAV_THRESHOLD);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div
       className="project-page"
       data-boot={bootPhase}
+      data-pager={pagerVisible ? "visible" : "hidden"}
       style={{ ["--project-bg" as string]: project.color }}
     >
       <div
@@ -306,6 +365,51 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
           ))}
         </main>
       </div>
+
+      <nav
+        className="project-page__pager"
+        aria-label={locale === "en" ? "Project navigation" : "Navegación del proyecto"}
+        aria-hidden={!pagerVisible}
+      >
+        <div className="project-page__pager-bar">
+          {prevProject ? (
+            <Link
+              href={projectPath(prevProject)}
+              className="project-page__pager-btn"
+              aria-label={`${copy.previousProject}: ${prevProject.title}`}
+              tabIndex={pagerVisible ? 0 : -1}
+              onClick={() => armProjectBoot(brand)}
+            >
+              <ChevronIcon direction="prev" />
+            </Link>
+          ) : (
+            <span className="project-page__pager-btn is-disabled" aria-hidden />
+          )}
+
+          <Link
+            href="/#proyectos"
+            className="project-page__pager-btn project-page__pager-btn--close"
+            aria-label={copy.closeProject}
+            tabIndex={pagerVisible ? 0 : -1}
+          >
+            <CloseIcon />
+          </Link>
+
+          {nextProject ? (
+            <Link
+              href={projectPath(nextProject)}
+              className="project-page__pager-btn"
+              aria-label={`${copy.followingProject}: ${nextProject.title}`}
+              tabIndex={pagerVisible ? 0 : -1}
+              onClick={() => armProjectBoot(brand)}
+            >
+              <ChevronIcon direction="next" />
+            </Link>
+          ) : (
+            <span className="project-page__pager-btn is-disabled" aria-hidden />
+          )}
+        </div>
+      </nav>
     </div>
   );
 }

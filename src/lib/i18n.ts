@@ -11,6 +11,9 @@ export const uiCopy = {
     viewProjects: "Ver los proyectos",
     nextProject: (title: string) =>
       `Ver el siguiente proyecto después de ${title}`,
+    closeProject: "Cerrar proyecto",
+    previousProject: "Proyecto anterior",
+    followingProject: "Proyecto siguiente",
   },
   en: {
     menu: "Menu",
@@ -18,6 +21,9 @@ export const uiCopy = {
     toggleLabel: "Switch language",
     viewProjects: "View the projects",
     nextProject: (title: string) => `View next project after ${title}`,
+    closeProject: "Close project",
+    previousProject: "Previous project",
+    followingProject: "Next project",
   },
 } as const;
 
