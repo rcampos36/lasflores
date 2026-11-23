@@ -50,6 +50,53 @@ export function projectCta(
   return project.cta || "Ver el proyecto";
 }
 
+export function projectRoles(
+  project: { roles?: string[]; rolesEn?: string[] },
+  locale: Locale,
+) {
+  if (locale === "en") return project.rolesEn ?? project.roles ?? [];
+  return project.roles ?? [];
+}
+
+export function projectOverviewTitle(
+  project: { overviewTitle?: string; overviewTitleEn?: string },
+  locale: Locale,
+) {
+  if (locale === "en") {
+    return project.overviewTitleEn || project.overviewTitle || "";
+  }
+  return project.overviewTitle || "";
+}
+
+export function projectOverviewParagraphs(
+  project: { overviewParagraphs?: string[]; overviewParagraphsEn?: string[] },
+  locale: Locale,
+) {
+  if (locale === "en") {
+    return project.overviewParagraphsEn ?? project.overviewParagraphs ?? [];
+  }
+  return project.overviewParagraphs ?? [];
+}
+
+export function projectGalleryAlt(
+  item: { imageAlt: string; imageAltEn: string },
+  locale: Locale,
+) {
+  return locale === "en" ? item.imageAltEn || item.imageAlt : item.imageAlt;
+}
+
+/** Minimal inline markup: **bold** and pass-through of <u>…</u> */
+export function formatProjectRichText(value: string) {
+  const escaped = value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return escaped
+    .replace(/&lt;u&gt;/gi, "<u>")
+    .replace(/&lt;\/u&gt;/gi, "</u>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
 export function projectPath(project: { title: string; slug?: string }) {
   const slug =
     project.slug?.trim() ||

@@ -6,6 +6,7 @@ import type {
   ExpertiseItem,
   ExpertisesContent,
   Project,
+  ProjectGalleryImage,
   SiteContent,
 } from "@/lib/content";
 
@@ -83,6 +84,19 @@ function emptyProject(projects: Project[]): Project {
     cta: "Ver el proyecto",
     ctaEn: "View the project",
     ctaHref: "#",
+    roles: ["Diseño", "Desarrollo web"],
+    rolesEn: ["Design", "Web development"],
+    overviewTitle: "Proyecto a medida: <u>Nuevo proyecto</u>",
+    overviewTitleEn: "Custom project: <u>New project</u>",
+    overviewParagraphs: [
+      "Describe aquí el enfoque del proyecto y los resultados clave.",
+      "Añade un segundo párrafo con el impacto o la propuesta de valor.",
+    ],
+    overviewParagraphsEn: [
+      "Describe the project approach and key outcomes here.",
+      "Add a second paragraph with impact or value proposition.",
+    ],
+    gallery: [],
   };
 }
 
@@ -270,18 +284,24 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
     }));
   }
 
-  function updateProject(index: number, key: keyof Project, value: string) {
+  function updateProject(
+    index: number,
+    key: keyof Project,
+    value: string | string[] | null,
+  ) {
     setContent((current) => ({
       ...current,
       projects: current.projects.map((project, i) => {
         if (i !== index) return project;
         if (key === "image") {
-          return { ...project, image: value.trim() ? value : null };
+          const next =
+            typeof value === "string" ? (value.trim() ? value : null) : null;
+          return { ...project, image: next };
         }
-        if (key === "tags") {
+        if (key === "tags" || key === "tagsEn") {
           return project;
         }
-        return { ...project, [key]: value };
+        return { ...project, [key]: value } as Project;
       }),
     }));
   }
@@ -447,6 +467,84 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
         ),
       }));
     });
+  }
+
+  function updateProjectGallery(
+    projectIndex: number,
+    gallery: ProjectGalleryImage[],
+  ) {
+    setContent((current) => ({
+      ...current,
+      projects: current.projects.map((project, i) =>
+        i === projectIndex ? { ...project, gallery } : project,
+      ),
+    }));
+  }
+
+  function addProjectGalleryImage(projectIndex: number) {
+    const project = content.projects[projectIndex];
+    if (!project) return;
+    updateProjectGallery(projectIndex, [
+      ...(project.gallery ?? []),
+      { image: "", imageAlt: "", imageAltEn: "" },
+    ]);
+  }
+
+  function removeProjectGalleryImage(projectIndex: number, galleryIndex: number) {
+    const project = content.projects[projectIndex];
+    if (!project) return;
+    updateProjectGallery(
+      projectIndex,
+      (project.gallery ?? []).filter((_, i) => i !== galleryIndex),
+    );
+  }
+
+  function updateProjectGalleryItem(
+    projectIndex: number,
+    galleryIndex: number,
+    key: keyof ProjectGalleryImage,
+    value: string,
+  ) {
+    const project = content.projects[projectIndex];
+    if (!project) return;
+    updateProjectGallery(
+      projectIndex,
+      (project.gallery ?? []).map((item, i) =>
+        i === galleryIndex ? { ...item, [key]: value } : item,
+      ),
+    );
+  }
+
+  async function uploadProjectGalleryImage(
+    projectIndex: number,
+    galleryIndex: number,
+    file: File,
+  ) {
+    await uploadImage(
+      `project-${projectIndex}-gallery-${galleryIndex}`,
+      file,
+      (url) => {
+        setContent((current) => ({
+          ...current,
+          projects: current.projects.map((project, i) => {
+            if (i !== projectIndex) return project;
+            return {
+              ...project,
+              gallery: (project.gallery ?? []).map((item, gi) =>
+                gi === galleryIndex
+                  ? {
+                      ...item,
+                      image: url,
+                      imageAlt:
+                        item.imageAlt || file.name.replace(/\.[^.]+$/, ""),
+                    }
+                  : item,
+              ),
+            };
+          }),
+        }));
+      },
+    );
   }
 
   async function uploadExpertiseImage(index: number, file: File) {
@@ -905,6 +1003,86 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
                     placeholder="https://..."
                   />
                 </Field>
+                <Field label="Roles (ES) — one per line">
+                  <textarea
+                    className={`${inputClass} min-h-28 resize-y`}
+                    value={(project.roles ?? []).join("\n")}
+                    onChange={(event) =>
+                      updateProject(
+                        index,
+                        "roles",
+                        linesToList(event.target.value),
+                      )
+                    }
+                  />
+                </Field>
+                <Field label="Roles (EN) — one per line">
+                  <textarea
+                    className={`${inputClass} min-h-28 resize-y`}
+                    value={(project.rolesEn ?? []).join("\n")}
+                    onChange={(event) =>
+                      updateProject(
+                        index,
+                        "rolesEn",
+                        linesToList(event.target.value),
+                      )
+                    }
+                  />
+                </Field>
+                <Field label="Overview title (ES) — use <u>text</u> to underline">
+                  <textarea
+                    className={`${inputClass} min-h-20 resize-y`}
+                    value={project.overviewTitle ?? ""}
+                    onChange={(event) =>
+                      updateProject(index, "overviewTitle", event.target.value)
+                    }
+                  />
+                </Field>
+                <Field label="Overview title (EN) — use <u>text</u> to underline">
+                  <textarea
+                    className={`${inputClass} min-h-20 resize-y`}
+                    value={project.overviewTitleEn ?? ""}
+                    onChange={(event) =>
+                      updateProject(
+                        index,
+                        "overviewTitleEn",
+                        event.target.value,
+                      )
+                    }
+                  />
+                </Field>
+                <Field label="Overview body (ES) — blank line = new paragraph, **bold**">
+                  <textarea
+                    className={`${inputClass} min-h-36 resize-y`}
+                    value={(project.overviewParagraphs ?? []).join("\n\n")}
+                    onChange={(event) =>
+                      updateProject(
+                        index,
+                        "overviewParagraphs",
+                        event.target.value
+                          .split(/\n\s*\n/)
+                          .map((part) => part.trim())
+                          .filter(Boolean),
+                      )
+                    }
+                  />
+                </Field>
+                <Field label="Overview body (EN) — blank line = new paragraph, **bold**">
+                  <textarea
+                    className={`${inputClass} min-h-36 resize-y`}
+                    value={(project.overviewParagraphsEn ?? []).join("\n\n")}
+                    onChange={(event) =>
+                      updateProject(
+                        index,
+                        "overviewParagraphsEn",
+                        event.target.value
+                          .split(/\n\s*\n/)
+                          .map((part) => part.trim())
+                          .filter(Boolean),
+                      )
+                    }
+                  />
+                </Field>
                 <Field label="Image alt (ES)">
                   <input
                     className={inputClass}
@@ -977,6 +1155,124 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
                     }
                   />
                 </Field>
+              </div>
+
+              <div className="flex flex-col gap-3 border-t border-black/6 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm tracking-[0.12em] uppercase opacity-55">
+                    Detail gallery
+                  </p>
+                  <button
+                    type="button"
+                    className={buttonClass}
+                    onClick={() => addProjectGalleryImage(index)}
+                  >
+                    Add gallery image
+                  </button>
+                </div>
+                {(project.gallery ?? []).map((item, galleryIndex) => (
+                  <div
+                    key={`gallery-${index}-${galleryIndex}`}
+                    className="flex flex-col gap-3 rounded-2xl border border-black/6 p-4"
+                  >
+                    <div className="overflow-hidden rounded-2xl border border-black/8 bg-[#e8e6e0]">
+                      {item.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.image}
+                          alt={item.imageAlt || project.title}
+                          className="h-40 w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-40 items-center justify-center text-sm opacity-50">
+                          No image yet
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <input
+                        ref={(node) => {
+                          fileInputs.current[
+                            `project-${index}-gallery-${galleryIndex}`
+                          ] = node;
+                        }}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                        className="hidden"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = "";
+                          if (file) {
+                            void uploadProjectGalleryImage(
+                              index,
+                              galleryIndex,
+                              file,
+                            );
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className={buttonClass}
+                        disabled={
+                          uploadingKey ===
+                          `project-${index}-gallery-${galleryIndex}`
+                        }
+                        onClick={() =>
+                          fileInputs.current[
+                            `project-${index}-gallery-${galleryIndex}`
+                          ]?.click()
+                        }
+                      >
+                        {uploadingKey ===
+                        `project-${index}-gallery-${galleryIndex}`
+                          ? "Uploading..."
+                          : item.image
+                            ? "Replace image"
+                            : "Upload image"}
+                      </button>
+                      <button
+                        type="button"
+                        className={buttonClass}
+                        onClick={() =>
+                          removeProjectGalleryImage(index, galleryIndex)
+                        }
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Field label="Alt (ES)">
+                        <input
+                          className={inputClass}
+                          value={item.imageAlt}
+                          onChange={(event) =>
+                            updateProjectGalleryItem(
+                              index,
+                              galleryIndex,
+                              "imageAlt",
+                              event.target.value,
+                            )
+                          }
+                        />
+                      </Field>
+                      <Field label="Alt (EN)">
+                        <input
+                          className={inputClass}
+                          value={item.imageAltEn}
+                          onChange={(event) =>
+                            updateProjectGalleryItem(
+                              index,
+                              galleryIndex,
+                              "imageAltEn",
+                              event.target.value,
+                            )
+                          }
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           ))}

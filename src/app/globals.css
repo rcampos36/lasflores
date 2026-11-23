@@ -2076,6 +2076,58 @@ html[data-project-boot="true"] body {
   background: rgba(0, 0, 0, 0.06);
 }
 
+.project-page__media--gallery {
+  margin-top: clamp(2.5rem, 7vh, 5rem);
+}
+
+.project-page__overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 7vh, 5rem) 0 0;
+}
+
+.project-page__roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+
+.project-page__overview-copy {
+  max-width: 42rem;
+}
+
+.project-page__overview-title {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.project-page__overview-title u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.project-page__overview-p {
+  margin: 0 0 1.15rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+}
+
+.project-page__overview-p:last-child {
+  margin-bottom: 0;
+}
+
+.project-page__overview-p strong {
+  font-weight: 700;
+}
+
 @media (min-width: 768px) {
   .project-page__crumb {
     display: inline-flex;
@@ -2093,6 +2145,11 @@ html[data-project-boot="true"] body {
 
   .project-page__year {
     justify-self: end;
+  }
+
+  .project-page__overview {
+    grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 8vw, 7rem);
   }
 }
 

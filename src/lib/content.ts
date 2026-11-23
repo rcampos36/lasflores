@@ -14,6 +14,12 @@ export type SocialLink = {
   label: string;
 };
 
+export type ProjectGalleryImage = {
+  image: string;
+  imageAlt: string;
+  imageAltEn: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -31,6 +37,17 @@ export type Project = {
   ctaEn?: string;
   /** External or in-page link for the detail CTA */
   ctaHref?: string;
+  /** Detail page: left-column roles/services */
+  roles?: string[];
+  rolesEn?: string[];
+  /** Detail page overview heading; supports <u>…</u> */
+  overviewTitle?: string;
+  overviewTitleEn?: string;
+  /** Detail page body paragraphs; **bold** supported */
+  overviewParagraphs?: string[];
+  overviewParagraphsEn?: string[];
+  /** Extra full-width images below the overview */
+  gallery?: ProjectGalleryImage[];
 };
 
 export type ListingItem = {

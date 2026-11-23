@@ -22,5 +22,6 @@ export async function PUT(request: Request) {
   revalidateTag("site-content", { expire: 0 });
   revalidatePath("/", "layout");
   revalidatePath("/edit");
+  revalidatePath("/proyectos", "layout");
   return NextResponse.json({ ok: true });
 }

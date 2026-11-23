@@ -9,9 +9,14 @@ import { LocaleProvider, useLocale } from "@/components/locale-provider";
 import { MenuArrow, SiteMenu } from "@/components/site-menu";
 import type { Project, SiteContent } from "@/lib/content";
 import {
+  formatProjectRichText,
   menuLabel,
   projectCta,
+  projectGalleryAlt,
   projectImageAlt,
+  projectOverviewParagraphs,
+  projectOverviewTitle,
+  projectRoles,
   projectTags,
 } from "@/lib/i18n";
 import { clearProjectBootOverlay } from "@/lib/project-boot";
@@ -45,6 +50,11 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
   const ctaLabel = projectCta(project, locale);
   const ctaHref = project.ctaHref?.trim() || "#";
   const listingLabel = locale === "en" ? listing.titleEn : listing.title;
+  const roles = projectRoles(project, locale);
+  const overviewTitle = projectOverviewTitle(project, locale);
+  const overviewParagraphs = projectOverviewParagraphs(project, locale);
+  const hasOverview = Boolean(overviewTitle || overviewParagraphs.length || roles.length);
+  const gallery = project.gallery ?? [];
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -245,6 +255,55 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
               />
             ) : null}
           </div>
+
+          {hasOverview ? (
+            <section className="project-page__overview">
+              {roles.length ? (
+                <ul className="project-page__roles">
+                  {roles.map((role) => (
+                    <li key={role}>{role}</li>
+                  ))}
+                </ul>
+              ) : (
+                <div />
+              )}
+              <div className="project-page__overview-copy">
+                {overviewTitle ? (
+                  <h2
+                    className="project-page__overview-title"
+                    dangerouslySetInnerHTML={{
+                      __html: formatProjectRichText(overviewTitle),
+                    }}
+                  />
+                ) : null}
+                {overviewParagraphs.map((paragraph, index) => (
+                  <p
+                    key={`overview-p-${index}`}
+                    className="project-page__overview-p"
+                    dangerouslySetInnerHTML={{
+                      __html: formatProjectRichText(paragraph),
+                    }}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {gallery.map((item, index) => (
+            <div
+              key={`${item.image}-${index}`}
+              className="project-page__media project-page__media--gallery"
+              style={{ backgroundColor: project.media }}
+            >
+              <Image
+                src={item.image}
+                alt={projectGalleryAlt(item, locale)}
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          ))}
         </main>
       </div>
     </div>
