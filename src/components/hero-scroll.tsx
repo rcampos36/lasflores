@@ -867,7 +867,10 @@ function HeroScrollInner({ content }: HeroScrollProps) {
             <div className="featured-layer flex h-auto flex-col lg:h-full lg:flex-row">
               <div className="intro-clip">
                 <div className="@container intro-inner relative flex min-h-dvh flex-col px-5 pt-6 pb-5 sm:px-8 lg:h-full lg:min-h-0 lg:px-[1.9vw] lg:pt-[2.4vh] lg:pb-[2.1vh]">
-                  <SiteMenu items={menu} />
+                  {/* Desktop intro only; elsewhere the fixed MENÚ pill is the menu */}
+                  <div className="intro-menu">
+                    <SiteMenu items={menu} />
+                  </div>
                   <div className="brand-wordmark-block absolute inset-x-0 top-1/2 -translate-y-1/2 px-5 sm:px-8 lg:px-[1.9vw]">
                     <h1 className="m-0">
                       <BrandWordmark

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLocale } from "@/components/locale-provider";
-import { MenuArrow, SiteMenu } from "@/components/site-menu";
+import { MenuArrow } from "@/components/site-menu";
 import type { MenuItem } from "@/lib/content";
 import { menuLabel } from "@/lib/i18n";
 
@@ -36,7 +36,7 @@ export function PageChrome({ brandName, menu, crumb, menuId }: PageChromeProps) 
         {crumb ? <p className="project-page__crumb">{crumb}</p> : null}
 
         <div className="project-page__actions">
-          <LanguageToggle className="project-page__lang hidden sm:inline-flex" />
+          <LanguageToggle className="project-page__lang" />
           <div className="relative">
             <button
               type="button"
@@ -104,12 +104,6 @@ export function PageChrome({ brandName, menu, crumb, menuId }: PageChromeProps) 
           </div>
         </div>
       </header>
-
-      <div className="project-page__mobile-menu lg:hidden">
-        <SiteMenu
-          items={menu.map((item) => ({ ...item, href: absoluteHref(item.href) }))}
-        />
-      </div>
     </>
   );
 }
