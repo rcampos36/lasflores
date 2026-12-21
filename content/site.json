@@ -19,13 +19,7 @@
       "color": "#7d877c"
     },
     {
-      "href": "#agencia",
-      "label": "Agencia",
-      "labelEn": "Agency",
-      "color": "#b1939d"
-    },
-    {
-      "href": "#contacto",
+      "href": "/contacto",
       "label": "Contacto",
       "labelEn": "Contact",
       "color": "#c5cdd0"
@@ -731,15 +725,14 @@
     "headlineEn": "We challenge you\nto\nchallenge us.",
     "cta": "Contáctanos",
     "ctaEn": "Contact us",
-    "ctaHref": "mailto:hola@lasflores.studio",
+    "ctaHref": "/contacto",
     "address": [
       "Las Flores",
       "Playa Las Flores",
       "El Salvador"
     ],
     "emails": [
-      "hola@lasflores.studio",
-      "trabajo@lasflores.studio"
+      "info@lasfloresco.ai"
     ],
     "phone": "+52 55 1234 5678",
     "legal": "Aviso legal",

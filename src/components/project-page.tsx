@@ -4,13 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { BrandWordmark } from "@/components/brand-wordmark";
-import { LanguageToggle } from "@/components/language-toggle";
 import { LocaleProvider, useLocale } from "@/components/locale-provider";
-import { MenuArrow, SiteMenu } from "@/components/site-menu";
+import { PageChrome } from "@/components/page-chrome";
 import type { Project, SiteContent } from "@/lib/content";
 import {
   formatProjectRichText,
-  menuLabel,
   projectCta,
   projectGalleryAlt,
   projectImageAlt,
@@ -82,7 +80,6 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
   const { brand, menu, listing, projects } = content;
   const { locale, copy } = useLocale();
   const [bootPhase, setBootPhase] = useState<BootPhase>("hold");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [pagerVisible, setPagerVisible] = useState(false);
   const tags = projectTags(project, locale);
   const imageAlt = projectImageAlt(project, locale);
@@ -192,95 +189,18 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
       </div>
 
       <div className="project-page__sheet">
-        <header className="project-page__chrome">
-          <Link href="/#top" className="project-page__brand">
-            {brand.name}
-          </Link>
-
-          <p className="project-page__crumb">
-            <Link href="/#proyectos">{listingLabel}</Link>
-            <span className="project-page__crumb-dot" aria-hidden />
-            <span>{project.title}</span>
-          </p>
-
-          <div className="project-page__actions">
-            <LanguageToggle className="project-page__lang hidden sm:inline-flex" />
-            <div className="relative">
-              <button
-                type="button"
-                className="menu-pill"
-                aria-expanded={menuOpen}
-                aria-controls="project-menu-panel"
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                <span className="menu-pill__label">{copy.menu}</span>
-                <span className="menu-pill__cluster" aria-hidden>
-                  <span className="menu-pill__grow" />
-                  <span className="menu-pill__orb-slot">
-                    <span className="menu-pill__orb">
-                      <span className="menu-pill__burger">
-                        <span />
-                        <span />
-                      </span>
-                    </span>
-                  </span>
-                </span>
-              </button>
-              {menuOpen ? (
-                <nav
-                  id="project-menu-panel"
-                  aria-label={copy.menuAria}
-                  className="absolute top-[calc(100%+0.75rem)] right-0 z-20 w-56 rounded-2xl bg-[#f0efeb] p-3 text-[#0a0a0c] shadow-[0_16px_40px_rgba(0,0,0,0.16)]"
-                >
-                  <ul className="flex flex-col">
-                    <li>
-                      <Link
-                        href="/"
-                        className="site-menu-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] hover:bg-black/5"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        <span className="site-menu-dot-slot" aria-hidden>
-                          <span className="site-menu-dot bg-[#3858E9]">
-                            <MenuArrow />
-                          </span>
-                        </span>
-                        Home
-                      </Link>
-                    </li>
-                    {menu.map((item) => (
-                      <li key={item.href}>
-                        <a
-                          href={item.href.startsWith("#") ? `/${item.href}` : item.href}
-                          className="site-menu-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] hover:bg-black/5"
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          <span className="site-menu-dot-slot" aria-hidden>
-                            <span
-                              className="site-menu-dot"
-                              style={{ backgroundColor: item.color }}
-                            >
-                              <MenuArrow />
-                            </span>
-                          </span>
-                          {menuLabel(item, locale)}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              ) : null}
-            </div>
-          </div>
-        </header>
-
-        <div className="project-page__mobile-menu lg:hidden">
-          <SiteMenu
-            items={menu.map((item) => ({
-              ...item,
-              href: item.href.startsWith("#") ? `/${item.href}` : item.href,
-            }))}
-          />
-        </div>
+        <PageChrome
+          brandName={brand.name}
+          menu={menu}
+          menuId="project-menu-panel"
+          crumb={
+            <>
+              <Link href="/#proyectos">{listingLabel}</Link>
+              <span className="project-page__crumb-dot" aria-hidden />
+              <span>{project.title}</span>
+            </>
+          }
+        />
 
         <main className="project-page__main">
           <div className="project-page__intro">

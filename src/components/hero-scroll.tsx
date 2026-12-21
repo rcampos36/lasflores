@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -10,6 +11,7 @@ import {
   useState,
 } from "react";
 import { BrandWordmark } from "@/components/brand-wordmark";
+import { ClosingFooter } from "@/components/closing-footer";
 import { LanguageToggle } from "@/components/language-toggle";
 import { LocaleProvider, useLocale } from "@/components/locale-provider";
 import { MenuArrow, SiteMenu } from "@/components/site-menu";
@@ -17,7 +19,6 @@ import type { Project, SiteContent } from "@/lib/content";
 import {
   closingCta,
   closingHeadline,
-  closingLegal,
   expertiseImageAlt,
   expertiseItemServices,
   expertiseItemTitle,
@@ -33,6 +34,12 @@ import {
   projectTags,
 } from "@/lib/i18n";
 import { armProjectBoot } from "@/lib/project-boot";
+import {
+  coverSectionJump,
+  coverThenNavigate,
+  revealSectionCover,
+  showSectionCover,
+} from "@/lib/section-transition";
 
 function ArrowIcon() {
   return (
@@ -156,6 +163,17 @@ function expertiseStepFromLocal(local: number, count: number): number {
 function expertiseUnitForIndex(index: number): number {
   return index * (EXPERTISE_HOLD_UNITS + EXPERTISE_MOVE_UNITS);
 }
+
+/** Inner pages opened behind the black splash cover */
+const COVERED_PAGES = new Set(["/contacto"]);
+
+/** Home sections the menu can jump to, and their stacked (non-scrub) twins */
+const SECTION_MOBILE_IDS: Record<string, string> = {
+  "#proyectos": "proyectos-mobile",
+  "#especialidades": "especialidades-mobile",
+};
+const SCRUB_QUERY =
+  "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 const BOOT_HOLD_MS = 2200;
 const BOOT_EXIT_MS = 1400;
@@ -298,6 +316,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
   const { brand, menu, socials, listing, projects, expertises, closing } =
     content;
   const { locale, copy } = useLocale();
+  const router = useRouter();
 
   const featuredProjects = projects.slice(0, FEATURED_COUNT);
   /** Morph keeps project 3, then only the 7 newer projects (never 1–2) */
@@ -338,25 +357,61 @@ function HeroScrollInner({ content }: HeroScrollProps) {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const chromeRef = useRef<HTMLElement>(null);
-  const closingMarkRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [bootPhase, setBootPhase] = useState<BootPhase>("hold");
   const [activeListing, setActiveListing] = useState(0);
   const [activeExpertise, setActiveExpertise] = useState(0);
-  const [closingMarkInView, setClosingMarkInView] = useState(false);
   const menuOpenRef = useRef(false);
   const progressRef = useRef(0);
 
   const scrollToUnit = useCallback(
-    (unit: number) => {
+    (unit: number, behavior: ScrollBehavior = "smooth") => {
       const track = trackRef.current;
       if (!track) return;
       const max = track.offsetHeight - window.innerHeight;
       const top = track.offsetTop + (max * unit) / Math.max(totalUnits, 1);
-      window.scrollTo({ top, behavior: "smooth" });
+      window.scrollTo({ top, behavior });
     },
     [totalUnits],
   );
+
+  /**
+   * Sections inside the pinned desktop stage have no real scroll offset, so a
+   * plain #hash jump lands at the top. Map those hashes to their scroll unit.
+   */
+  const sectionUnit = useCallback(
+    (hash: string): number | null => {
+      if (hash === "#proyectos" && hasListing) {
+        /* Listing fully morphed in, first strip active */
+        return FEATURED_UNITS + 1;
+      }
+      if (hash === "#especialidades" && hasExpertises) {
+        /* Fully entered, holding on the first specialty */
+        return listingEndUnit + 1 + expertiseUnitForIndex(0);
+      }
+      return null;
+    },
+    [hasExpertises, hasListing, listingEndUnit],
+  );
+
+  /** Instant jump to a home section, or null if this hash isn't one */
+  const sectionJump = useCallback(
+    (hash: string): (() => void) | null => {
+      if (window.matchMedia(SCRUB_QUERY).matches) {
+        const unit = sectionUnit(hash);
+        return unit === null ? null : () => scrollToUnit(unit, "instant");
+      }
+      /* Below desktop the scrub layers are hidden; use the stacked versions */
+      const id = SECTION_MOBILE_IDS[hash];
+      const target = id ? document.getElementById(id) : null;
+      if (!target || target.getClientRects().length === 0) return null;
+      return () => target.scrollIntoView({ behavior: "instant" });
+    },
+    [scrollToUnit, sectionUnit],
+  );
+
+  /** Set when we arrive via /#section: the cover stays up until boot ends */
+  const arrivalHashRef = useRef<string | null>(null);
 
   useLayoutEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -369,10 +424,20 @@ function HeroScrollInner({ content }: HeroScrollProps) {
     document.documentElement.dataset.booting = "true";
     window.scrollTo(0, 0);
 
+    /* Arriving at a section: keep black over the splash's exit, then reveal it */
+    const hash = window.location.hash;
+    const arriving = hash in SECTION_MOBILE_IDS;
+    if (arriving) {
+      arrivalHashRef.current = hash;
+      showSectionCover(brand);
+    }
+
     const exitTimer = window.setTimeout(() => setBootPhase("exit"), BOOT_HOLD_MS);
     const doneTimer = window.setTimeout(
       () => setBootPhase("done"),
-      BOOT_HOLD_MS + BOOT_EXIT_MS + BOOT_STAGGER_TAIL_MS,
+      arriving
+        ? BOOT_HOLD_MS + 80
+        : BOOT_HOLD_MS + BOOT_EXIT_MS + BOOT_STAGGER_TAIL_MS,
     );
 
     return () => {
@@ -380,6 +445,8 @@ function HeroScrollInner({ content }: HeroScrollProps) {
       window.clearTimeout(doneTimer);
       delete document.documentElement.dataset.booting;
     };
+    // Mount-only boot sequence
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useLayoutEffect(() => {
@@ -567,19 +634,60 @@ function HeroScrollInner({ content }: HeroScrollProps) {
     totalUnits,
   ]);
 
+  /* Menu links to home sections, behind the black splash cover */
   useEffect(() => {
-    const mark = closingMarkRef.current;
-    if (!mark || !closing) return;
+    if (bootPhase !== "done") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setClosingMarkInView(Boolean(entry?.isIntersecting));
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(mark);
-    return () => observer.disconnect();
-  }, [closing]);
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const link = (event.target as Element | null)?.closest("a[href]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      /* Contact page: cover, switch route underneath, reveal there */
+      if (
+        link.origin === window.location.origin &&
+        COVERED_PAGES.has(link.pathname) &&
+        !reduced.matches
+      ) {
+        event.preventDefault();
+        const href = link.pathname;
+        void coverThenNavigate(brand, () => router.push(href));
+        return;
+      }
+
+      if (link.pathname !== window.location.pathname) return;
+      const jump = sectionJump(link.hash);
+      if (!jump) return;
+      event.preventDefault();
+      window.history.replaceState(null, "", link.hash);
+      if (reduced.matches) jump();
+      else void coverSectionJump(brand, jump);
+    };
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [bootPhase, brand, router, sectionJump]);
+
+  /* Arrival via /#section: jump under the cover once the stage is live */
+  useEffect(() => {
+    if (bootPhase !== "done") return;
+    const hash = arrivalHashRef.current ?? window.location.hash;
+    arrivalHashRef.current = null;
+    sectionJump(hash)?.();
+    void revealSectionCover();
+    // Only on boot completion, not when sectionJump identity changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bootPhase]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -622,7 +730,6 @@ function HeroScrollInner({ content }: HeroScrollProps) {
     ? closingHeadline(closing, locale)
     : "";
   const closingCtaText = closing ? closingCta(closing, locale) : "";
-  const closingLegalText = closing ? closingLegal(closing, locale) : "";
   const closingLines = closingHeadlineText.split("\n").filter(Boolean);
 
   return (
@@ -959,7 +1066,10 @@ function HeroScrollInner({ content }: HeroScrollProps) {
 
             {/* Mobile listing rail after all projects */}
             {hasListing ? (
-              <section className="listing-rail-mobile px-5 py-16 sm:px-8 lg:hidden">
+              <section
+                id="proyectos-mobile"
+                className="listing-rail-mobile px-5 py-16 sm:px-8 lg:hidden"
+              >
                 <h2 className="text-[clamp(2.4rem,10vw,3.5rem)] tracking-[-0.04em]">
                   {listingTitleText}
                 </h2>
@@ -1105,7 +1215,10 @@ function HeroScrollInner({ content }: HeroScrollProps) {
 
             {/* Mobile expertises — stacked, no horizontal scrub */}
             {hasExpertises && expertises ? (
-              <section className="expertise-mobile px-5 py-16 sm:px-8">
+              <section
+                id="especialidades-mobile"
+                className="expertise-mobile px-5 py-16 sm:px-8"
+              >
                 <h2 className="text-[clamp(2.4rem,10vw,3.5rem)] tracking-[-0.04em]">
                   {expertisesTitleText}
                 </h2>
@@ -1190,50 +1303,11 @@ function HeroScrollInner({ content }: HeroScrollProps) {
           </a>
         </div>
 
-        <footer className="closing-section__footer">
-          <div className="closing-section__col">
-            {closing.address.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-          <div className="closing-section__col">
-            {closing.emails.map((email) => (
-              <a key={email} href={`mailto:${email}`}>
-                {email}
-              </a>
-            ))}
-            {closing.phone ? (
-              <a href={`tel:${closing.phone.replace(/\s+/g, "")}`}>
-                {closing.phone}
-              </a>
-            ) : null}
-          </div>
-          <div className="closing-section__col">
-            {socials.map((item) => (
-              <a key={item.label} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="closing-section__col closing-section__col--end">
-            <a href={closing.legalHref}>{closingLegalText}</a>
-            <p>{closing.copyright}</p>
-          </div>
-        </footer>
-
-        <div
-          ref={closingMarkRef}
-          className="closing-section__mark"
-          data-inview={closingMarkInView ? "true" : "false"}
-        >
-          <div className="closing-section__mark-clip">
-            <BrandWordmark
-              tone="white"
-              name={brand.name}
-              className="closing-section__mark-img"
-            />
-          </div>
-        </div>
+        <ClosingFooter
+          brandName={brand.name}
+          closing={closing}
+          socials={socials}
+        />
       </section>
     ) : null}
     </>
