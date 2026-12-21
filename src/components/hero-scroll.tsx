@@ -910,6 +910,34 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                 </div>
               </div>
 
+              {/* Mobile: Proyectos intro above the project cards */}
+              {hasListing ? (
+                <section
+                  id="proyectos-mobile"
+                  className="listing-rail-mobile px-5 py-16 sm:px-8 lg:hidden"
+                >
+                  <h2 className="text-[clamp(2.4rem,10vw,3.5rem)] tracking-[-0.04em]">
+                    {listingTitleText}
+                  </h2>
+                  <ul className="mt-10 flex flex-col">
+                    {listing.items.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex gap-4 border-t border-black/15 py-4"
+                      >
+                        <span className="w-8 text-sm opacity-50">{item.id}</span>
+                        <span className="text-sm tracking-[0.06em] uppercase">
+                          {listingItemLabel(item, locale)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-10 max-w-xl text-[1.05rem] leading-relaxed opacity-80">
+                    {listingBlurbText}
+                  </p>
+                </section>
+              ) : null}
+
               <div id="proyectos" className="projects-row flex flex-col">
                 {featuredProjects.map((project, index) => (
                   <ProjectCard
@@ -1065,34 +1093,6 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                   <p className="listing-rail__blurb">{listingBlurbText}</p>
                 </aside>
               </div>
-            ) : null}
-
-            {/* Mobile listing rail after all projects */}
-            {hasListing ? (
-              <section
-                id="proyectos-mobile"
-                className="listing-rail-mobile px-5 py-16 sm:px-8 lg:hidden"
-              >
-                <h2 className="text-[clamp(2.4rem,10vw,3.5rem)] tracking-[-0.04em]">
-                  {listingTitleText}
-                </h2>
-                <ul className="mt-10 flex flex-col">
-                  {listing.items.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex gap-4 border-t border-black/15 py-4"
-                    >
-                      <span className="w-8 text-sm opacity-50">{item.id}</span>
-                      <span className="text-sm tracking-[0.06em] uppercase">
-                        {listingItemLabel(item, locale)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-10 max-w-xl text-[1.05rem] leading-relaxed opacity-80">
-                  {listingBlurbText}
-                </p>
-              </section>
             ) : null}
 
             {hasExpertises && expertises ? (
