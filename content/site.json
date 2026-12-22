@@ -74,6 +74,565 @@
   "projects": [
     {
       "id": "01",
+      "title": "Entrepreneurs' Organization",
+      "year": "2023",
+      "tags": [
+        "Sitio web",
+        "Comunidad global de emprendedores"
+      ],
+      "tagsEn": [
+        "Website",
+        "Global community of entrepreneurs"
+      ],
+      "image": "/uploads/project-17-entrepreneurs-organization-main.jpg",
+      "imageAlt": "Grupo de jóvenes emprendedores celebrando en un escenario",
+      "imageAltEn": "Group of young entrepreneurs celebrating on stage",
+      "color": "#b692a0",
+      "media": "#b692a0",
+      "slug": "entrepreneurs-organization",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://eonetwork.org/",
+      "roles": [
+        "Desarrollo web",
+        "Umbraco CMS",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Umbraco CMS",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una <u>red global de emprendedores</u>",
+      "overviewTitleEn": "Website for a <u>global network of entrepreneurs</u>",
+      "overviewParagraphs": [
+        "Entrepreneurs' Organization es una comunidad mundial que invita a sus miembros a **encontrar su lugar entre los líderes del mundo.**",
+        "El sitio, desarrollado sobre Umbraco CMS, orienta a cada visitante hacia la membresía, los capítulos, los eventos y los programas."
+      ],
+      "overviewParagraphsEn": [
+        "Entrepreneurs' Organization is a worldwide community that invites members to **find their place among the world's leaders.**",
+        "Built on Umbraco CMS, the site guides each visitor towards membership, chapters, events and programs."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "02",
+      "title": "Ikal Seafood Restaurant",
+      "year": "2025",
+      "tags": [
+        "Sitio web",
+        "Restaurante de mariscos"
+      ],
+      "tagsEn": [
+        "Website",
+        "Seafood restaurant"
+      ],
+      "image": "/uploads/project-14-ikal-seafood-restaurant-main.jpg",
+      "imageAlt": "Platos de camarones y pescado con limón sobre una mesa de madera blanca",
+      "imageAltEn": "Shrimp and fish dishes with lemon on a white wooden table",
+      "color": "#c5cdd0",
+      "media": "#c5cdd0",
+      "slug": "ikal-seafood-restaurant",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://lightgrey-walrus-352425.hostingersite.com/",
+      "roles": [
+        "Desarrollo web",
+        "WordPress",
+        "Diseño responsive",
+        "Hostelería"
+      ],
+      "rolesEn": [
+        "Web development",
+        "WordPress",
+        "Responsive design",
+        "Hospitality"
+      ],
+      "overviewTitle": "Sitio web para un <u>restaurante de mariscos</u>",
+      "overviewTitleEn": "Website for a <u>seafood restaurant</u>",
+      "overviewParagraphs": [
+        "Ikal ofrece una experiencia elegante de **cocina del mar y coctelería**, y el sitio pone los platos en primer plano.",
+        "Desarrollado en WordPress, incluye la carta, el blog, la información del restaurante y el acceso para reservar mesa."
+      ],
+      "overviewParagraphsEn": [
+        "Ikal offers an elegant **seafood dining and cocktail** experience, and the site puts the dishes front and centre.",
+        "Built in WordPress, it includes the menu, a blog, information about the restaurant and a link to book a table."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "03",
+      "title": "Lenca Luxury Restaurant",
+      "year": "2025",
+      "tags": [
+        "Sitio web",
+        "Alta cocina y coctelería"
+      ],
+      "tagsEn": [
+        "Website",
+        "Fine dining and cocktails"
+      ],
+      "image": "/uploads/project-16-lenca-luxury-restaurant-main.jpg",
+      "imageAlt": "Comedor elegante con arcos, lámpara de araña y butacas azules",
+      "imageAltEn": "Elegant dining room with arches, a chandelier and blue chairs",
+      "color": "#bfcbd9",
+      "media": "#bfcbd9",
+      "slug": "lenca-luxury-restaurant",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://lenca.vercel.app/",
+      "roles": [
+        "Desarrollo web",
+        "Next.js",
+        "Diseño responsive",
+        "Hostelería"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Next.js",
+        "Responsive design",
+        "Hospitality"
+      ],
+      "overviewTitle": "Sitio web para un <u>restaurante de lujo</u>",
+      "overviewTitleEn": "Website for a <u>luxury restaurant</u>",
+      "overviewParagraphs": [
+        "Lenca propone una experiencia elegante de **alta cocina y coctelería** inspirada en Italia.",
+        "Desarrollado en Next.js, el sitio recorre la historia del restaurante, su cocina y su chef con un tono cálido y visual."
+      ],
+      "overviewParagraphsEn": [
+        "Lenca offers an elegant **fine dining and cocktail** experience inspired by Italy.",
+        "Built in Next.js, the site walks through the restaurant's story, its cooking and its chef in a warm, visual tone."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "04",
+      "title": "Maison & Form",
+      "year": "2026",
+      "tags": [
+        "Sitio web",
+        "Arquitectura e interiores"
+      ],
+      "tagsEn": [
+        "Website",
+        "Architecture and interiors"
+      ],
+      "image": "/uploads/project-11-maison-form-main.jpg",
+      "imageAlt": "Portada del sitio de Maison & Form con una casa moderna junto a una piscina",
+      "imageAltEn": "Maison & Form home page with a modern house beside a pool",
+      "color": "#bfcbd9",
+      "media": "#bfcbd9",
+      "slug": "maison-form",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://darkgrey-elk-814338.hostingersite.com/",
+      "roles": [
+        "Desarrollo web",
+        "Next.js"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Next.js"
+      ],
+      "overviewTitle": "Sitio web para un estudio de <u>arquitectura e interiores</u>",
+      "overviewTitleEn": "Website for an <u>architecture and interiors</u> studio",
+      "overviewParagraphs": [
+        "Maison & Form parte de una idea sencilla: **dos disciplinas, una sola práctica.** La casa y todo lo que hay dentro se diseñan como una única obra.",
+        "El sitio lo refleja con tipografía de gran tamaño, una retícula visible y mucho espacio en blanco, con secciones para proyectos, estudio, servicios y diario."
+      ],
+      "overviewParagraphsEn": [
+        "Maison & Form starts from a simple idea: **two disciplines, one practice.** The house and everything inside it are designed as a single piece of work.",
+        "The site reflects that with oversized type, a visible grid and generous white space, with sections for work, studio, services and journal."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "05",
+      "title": "SalesTower",
+      "year": "2026",
+      "tags": [
+        "Plataforma web",
+        "Gestión para concesionarios"
+      ],
+      "tagsEn": [
+        "Web platform",
+        "Dealership management"
+      ],
+      "image": "/uploads/project-12-salestower-main.jpg",
+      "imageAlt": "Panel de SalesTower con el inventario y las ventas de cada vendedor",
+      "imageAltEn": "SalesTower dashboard showing inventory and sales by salesperson",
+      "color": "#b692a0",
+      "media": "#b692a0",
+      "slug": "salestower",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://www.salestower.io/",
+      "roles": [
+        "Desarrollo web",
+        "Next.js"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Next.js"
+      ],
+      "overviewTitle": "Plataforma en la nube para <u>concesionarios de automóviles</u>",
+      "overviewTitleEn": "Cloud platform for <u>car dealerships</u>",
+      "overviewParagraphs": [
+        "SalesTower es un centro de operaciones seguro en la nube, pensado para **gerentes generales y gerentes de ventas** del sector automotriz.",
+        "Reúne el inventario, las ventas en curso y el rendimiento del equipo en un solo panel, con visibilidad en tiempo real."
+      ],
+      "overviewParagraphsEn": [
+        "SalesTower is a secure, cloud-based operational hub built for automotive **General Managers and Sales Managers.**",
+        "It brings inventory, active deals and team performance into a single dashboard, with real-time visibility."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "06",
+      "title": "Camposville Farm",
+      "year": "2025",
+      "tags": [
+        "Sitio web",
+        "Granja y alimentos orgánicos"
+      ],
+      "tagsEn": [
+        "Website",
+        "Organic farm and food"
+      ],
+      "image": "/uploads/project-13-camposville-farm-main.jpg",
+      "imageAlt": "Platos con fruta fresca y una tetera sobre fondo claro",
+      "imageAltEn": "Plates of fresh fruit and a teapot on a light background",
+      "color": "#798e7b",
+      "media": "#798e7b",
+      "slug": "camposville-farm",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://camposville.vercel.app/",
+      "roles": [
+        "Desarrollo web",
+        "React",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "React",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una <u>granja orgánica</u>",
+      "overviewTitleEn": "Website for an <u>organic farm</u>",
+      "overviewParagraphs": [
+        "Camposville Farm invita a elegir **una forma de vida más saludable**, con frutas y verduras frescas como protagonistas.",
+        "Desarrollado en React y adaptado a todas las pantallas, presenta la granja, su equipo, sus servicios y sus noticias."
+      ],
+      "overviewParagraphsEn": [
+        "Camposville Farm invites visitors to choose **a healthier way of life**, with fresh fruit and vegetables at its centre.",
+        "Built in React and responsive on every screen, it presents the farm, its team, services and news."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "07",
+      "title": "Citlali Interior Design",
+      "year": "2025",
+      "tags": [
+        "Sitio web",
+        "Diseño de interiores"
+      ],
+      "tagsEn": [
+        "Website",
+        "Interior design"
+      ],
+      "image": "/uploads/project-15-citlali-interior-design-main.jpg",
+      "imageAlt": "Sala luminosa con sofás blancos, plantas y grandes ventanales",
+      "imageAltEn": "Bright living room with white sofas, plants and tall windows",
+      "color": "#e19269",
+      "media": "#e19269",
+      "slug": "citlali-interior-design",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://citlali-hk4x.vercel.app/",
+      "roles": [
+        "Desarrollo web",
+        "Next.js",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Next.js",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para un estudio de <u>diseño de interiores</u>",
+      "overviewTitleEn": "Website for an <u>interior design</u> studio",
+      "overviewParagraphs": [
+        "Citlali Interiors es **un estudio ficticio**, creado como proyecto conceptual para explorar el diseño y el desarrollo de una marca de interiorismo.",
+        "Desarrollado en Next.js, reúne servicios, proyectos y blog en una experiencia adaptada a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "Citlali Interiors is **a fictional firm**, created as a concept project to explore the design and development of an interiors brand.",
+        "Built in Next.js, it brings services, projects and a blog together in an experience that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "08",
+      "title": "Mythos",
+      "year": "2022",
+      "tags": [
+        "Sitio web",
+        "Comunicación con donantes"
+      ],
+      "tagsEn": [
+        "Website",
+        "Donor communications"
+      ],
+      "image": "/uploads/project-18-mythos-main.jpg",
+      "imageAlt": "Equipo trabajando con sus portátiles en una sala de estar",
+      "imageAltEn": "Team working on laptops in a living room",
+      "color": "#798e7b",
+      "media": "#798e7b",
+      "slug": "mythos",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://www.mythosplatform.com/",
+      "roles": [
+        "Desarrollo web",
+        "WordPress",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "WordPress",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una plataforma de <u>relación con donantes</u>",
+      "overviewTitleEn": "Website for a <u>donor relationship</u> platform",
+      "overviewParagraphs": [
+        "**Cada donación crea una historia.** Mythos ayuda a las organizaciones a construir vínculos más cercanos con sus donantes mediante comunicaciones personales.",
+        "El proyecto se desarrolló en WordPress, con un diseño adaptado a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "**Every gift creates a story.** Mythos helps organizations build closer donor relationships through personal communications.",
+        "The project was built in WordPress, with a design that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "09",
+      "title": "Why We LIFT",
+      "year": "2022",
+      "tags": [
+        "Sitio web",
+        "Organización social"
+      ],
+      "tagsEn": [
+        "Website",
+        "Nonprofit organization"
+      ],
+      "image": "/uploads/project-19-why-we-lift-main.jpg",
+      "imageAlt": "Dos mujeres sonrientes abrazadas en un evento comunitario",
+      "imageAltEn": "Two smiling women hugging at a community event",
+      "color": "#c5cdd0",
+      "media": "#c5cdd0",
+      "slug": "why-we-lift",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://whywelift.org/",
+      "roles": [
+        "Desarrollo web",
+        "WordPress",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "WordPress",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una <u>organización que apoya a las familias</u>",
+      "overviewTitleEn": "Website for an <u>organization that supports families</u>",
+      "overviewParagraphs": [
+        "LIFT parte de una convicción: **todas las familias merecen un futuro mejor.** La organización acompaña a madres y padres para romper el ciclo de la pobreza.",
+        "Desarrollado en WordPress, el sitio explica su trabajo, su presencia en distintas ciudades y las formas de participar."
+      ],
+      "overviewParagraphsEn": [
+        "LIFT starts from one belief: **all families deserve a better future.** The organization works with parents to break the cycle of poverty.",
+        "Built in WordPress, the site explains its work, the cities where it operates and the ways to get involved."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "10",
+      "title": "Rebuild Rural",
+      "year": "2021",
+      "tags": [
+        "Sitio web",
+        "Infraestructura rural"
+      ],
+      "tagsEn": [
+        "Website",
+        "Rural infrastructure"
+      ],
+      "image": "/uploads/project-20-rebuild-rural-main.jpg",
+      "imageAlt": "Maquinaria instalando cable en una zona rural",
+      "imageAltEn": "Machinery laying cable in a rural area",
+      "color": "#e19269",
+      "media": "#e19269",
+      "slug": "rebuild-rural",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://rebuildrural.com/",
+      "roles": [
+        "Desarrollo web",
+        "Tema Drupal 8",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Drupal 8 theme",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para la <u>Rebuild Rural Infrastructure Coalition</u>",
+      "overviewTitleEn": "Website for the <u>Rebuild Rural Infrastructure Coalition</u>",
+      "overviewParagraphs": [
+        "Rebuild Rural es el sitio de una **coalición dedicada a la infraestructura rural.**",
+        "El proyecto consistió en un tema para Drupal 8 con un diseño adaptado a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "Rebuild Rural is the website of a **coalition focused on rural infrastructure.**",
+        "The project was a Drupal 8 theme with a design that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "11",
+      "title": "More Vang",
+      "year": "2021",
+      "tags": [
+        "Sitio web",
+        "Impresión y experiencias de marca"
+      ],
+      "tagsEn": [
+        "Website",
+        "Print and brand experiences"
+      ],
+      "image": "/uploads/project-21-more-vang-main.jpg",
+      "imageAlt": "Mujer leyendo un folleto en las oficinas de More Vang",
+      "imageAltEn": "Woman reading a brochure at the More Vang offices",
+      "color": "#bfcbd9",
+      "media": "#bfcbd9",
+      "slug": "more-vang",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://morevang.com/",
+      "roles": [
+        "Desarrollo web",
+        "WordPress",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "WordPress",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una empresa de <u>experiencias de marca</u>",
+      "overviewTitleEn": "Website for a <u>brand experience</u> company",
+      "overviewParagraphs": [
+        "More Vang **crea experiencias valiosas para el consumidor** a través del correo directo, el packaging especializado y los gráficos experienciales.",
+        "El sitio, desarrollado en WordPress, presenta sus servicios y su experiencia en un diseño adaptado a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "More Vang **creates valuable consumer experiences** through direct mail, specialty packaging and experiential graphics.",
+        "Built in WordPress, the site presents its services and expertise in a design that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "12",
+      "title": "Farm Credit",
+      "year": "2018",
+      "tags": [
+        "Sitio web",
+        "Crédito agrícola y rural"
+      ],
+      "tagsEn": [
+        "Website",
+        "Agricultural and rural credit"
+      ],
+      "image": "/uploads/project-22-farm-credit-main.jpg",
+      "imageAlt": "Tractor recorriendo un campo de cultivo al amanecer",
+      "imageAltEn": "Tractor crossing a crop field at sunrise",
+      "color": "#b692a0",
+      "media": "#b692a0",
+      "slug": "farm-credit",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://farmcredit.com/",
+      "roles": [
+        "Desarrollo web",
+        "Tema Drupal 8",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Drupal 8 theme",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para una red de <u>crédito agrícola</u>",
+      "overviewTitleEn": "Website for an <u>agricultural credit</u> network",
+      "overviewParagraphs": [
+        "Farm Credit **apoya a las comunidades rurales y a la agricultura** con crédito y servicios financieros fiables y constantes.",
+        "El proyecto consistió en un tema para Drupal 8 con un diseño adaptado a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "Farm Credit **supports rural communities and agriculture** with reliable, consistent credit and financial services.",
+        "The project was a Drupal 8 theme with a design that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "13",
+      "title": "CCSSO",
+      "year": "2018",
+      "tags": [
+        "Sitio web",
+        "Educación pública"
+      ],
+      "tagsEn": [
+        "Website",
+        "Public education"
+      ],
+      "image": "/uploads/project-23-ccsso-main.jpg",
+      "imageAlt": "Niño levantando la mano en clase",
+      "imageAltEn": "Boy raising his hand in a classroom",
+      "color": "#798e7b",
+      "media": "#798e7b",
+      "slug": "ccsso",
+      "cta": "Ver el proyecto",
+      "ctaEn": "View the project",
+      "ctaHref": "https://ccsso.org/",
+      "roles": [
+        "Desarrollo web",
+        "Tema Drupal 8",
+        "Diseño responsive"
+      ],
+      "rolesEn": [
+        "Web development",
+        "Drupal 8 theme",
+        "Responsive design"
+      ],
+      "overviewTitle": "Sitio web para el <u>Council of Chief State School Officers</u>",
+      "overviewTitleEn": "Website for the <u>Council of Chief State School Officers</u>",
+      "overviewParagraphs": [
+        "CCSSO trabaja junto a los estados para ofrecer **una educación de alta calidad a cada niña y cada niño.**",
+        "El proyecto consistió en un tema para Drupal 8 con un diseño adaptado a todas las pantallas."
+      ],
+      "overviewParagraphsEn": [
+        "CCSSO works with states to deliver **a high-quality education to each and every child.**",
+        "The project was a Drupal 8 theme with a design that adapts to every screen."
+      ],
+      "gallery": []
+    },
+    {
+      "id": "14",
       "title": "Archidomo",
       "year": "2026",
       "tags": [
@@ -128,7 +687,7 @@
       ]
     },
     {
-      "id": "02",
+      "id": "15",
       "title": "Atelier",
       "year": "2025",
       "tags": [
@@ -179,7 +738,7 @@
       ]
     },
     {
-      "id": "03",
+      "id": "16",
       "title": "Verde",
       "year": "2024",
       "tags": [
@@ -230,7 +789,7 @@
       ]
     },
     {
-      "id": "04",
+      "id": "17",
       "title": "Nova",
       "year": "2024",
       "tags": [
@@ -281,7 +840,7 @@
       ]
     },
     {
-      "id": "05",
+      "id": "18",
       "title": "Lumen",
       "year": "2023",
       "tags": [
@@ -332,7 +891,7 @@
       ]
     },
     {
-      "id": "06",
+      "id": "19",
       "title": "Sanctuary",
       "year": "2023",
       "tags": [
@@ -383,7 +942,7 @@
       ]
     },
     {
-      "id": "07",
+      "id": "20",
       "title": "Orbit",
       "year": "2023",
       "tags": [
@@ -434,7 +993,7 @@
       ]
     },
     {
-      "id": "08",
+      "id": "21",
       "title": "Canvas",
       "year": "2022",
       "tags": [
@@ -485,7 +1044,7 @@
       ]
     },
     {
-      "id": "09",
+      "id": "22",
       "title": "Pulse",
       "year": "2022",
       "tags": [
@@ -536,7 +1095,7 @@
       ]
     },
     {
-      "id": "10",
+      "id": "23",
       "title": "Harbor",
       "year": "2021",
       "tags": [

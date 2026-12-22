@@ -821,19 +821,41 @@ html[data-booting="true"] .boot-home .hero-stage {
 }
 
 .project-title-clip {
-  overflow: hidden;
-  height: 1em;
+  --title-size: clamp(3.6rem, 7.4vw, 6.75rem);
   transform: translate3d(0, -50%, 0);
-  font-size: clamp(3.6rem, 7.4vw, 6.75rem);
+  font-size: var(--title-size);
 }
 
 .project-title {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  column-gap: 0.24em;
   margin: 0;
   font-size: 1em;
   line-height: 1;
   white-space: nowrap;
+}
+
+/* Each word masks its own letters, so titles can wrap onto several lines */
+.project-title-word {
+  display: inline-flex;
+  height: 1em;
+  overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+  .project-title-clip[data-long="true"] {
+    --title-size: clamp(3rem, 7.4vw, 6.75rem);
+  }
+
+  /* Never let the longest word outgrow the card */
+  .project-title-clip {
+    font-size: min(
+      var(--title-size),
+      calc((100vw - 2.2rem) / (var(--longest-word, 1) * 0.52))
+    );
+  }
 }
 
 .project-rise {

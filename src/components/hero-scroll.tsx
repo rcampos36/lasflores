@@ -210,6 +210,11 @@ function ProjectCard({
   const imageAlt = projectImageAlt(project, locale);
   const href = projectPath(project);
   const openLabel = projectCta(project, locale);
+  /* Words wrap as units; letters keep one running index for the stagger */
+  const titleWords = [...project.title.matchAll(/\S+/g)].map((match) => ({
+    text: match[0],
+    start: match.index,
+  }));
 
   return (
     <article
@@ -264,23 +269,38 @@ function ProjectCard({
           </div>
         </div>
 
-        <div className="project-title-clip absolute inset-x-[1.1rem] top-[52%] lg:inset-x-[1.4rem]">
+        <div
+          className="project-title-clip absolute inset-x-[1.1rem] top-[52%] lg:inset-x-[1.4rem]"
+          data-long={project.title.length > 14 ? "true" : undefined}
+          style={{
+            ["--longest-word" as string]: Math.max(
+              ...titleWords.map((word) => word.text.length),
+            ),
+          }}
+        >
           <h2
             id={`project-${project.id}`}
             className="project-title text-center font-normal tracking-[-0.05em]"
             aria-label={project.title}
           >
-            {project.title.split("").map((char, letterIndex) => (
+            {titleWords.map((word, wordIndex) => (
               <span
-                key={`${project.id}-letter-${letterIndex}`}
-                className="project-rise project-title-char inline-block"
-                style={{
-                  ["--rise-i" as string]: letterIndex,
-                  ["--letter-count" as string]: project.title.length,
-                }}
+                key={`${project.id}-word-${wordIndex}`}
+                className="project-title-word"
                 aria-hidden
               >
-                {char === " " ? "\u00a0" : char}
+                {word.text.split("").map((char, charIndex) => (
+                  <span
+                    key={`${project.id}-letter-${word.start + charIndex}`}
+                    className="project-rise project-title-char inline-block"
+                    style={{
+                      ["--rise-i" as string]: word.start + charIndex,
+                      ["--letter-count" as string]: project.title.length,
+                    }}
+                  >
+                    {char}
+                  </span>
+                ))}
               </span>
             ))}
           </h2>

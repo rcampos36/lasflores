@@ -205,7 +205,13 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
         <main className="project-page__main">
           <div className="project-page__intro">
             <h1 className="project-page__title">{project.title}</h1>
-            <a href={ctaHref} className="project-page__cta">
+            <a
+              href={ctaHref}
+              className="project-page__cta"
+              {...(/^https?:\/\//.test(ctaHref)
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
               <span>{ctaLabel}</span>
               <span className="project-page__cta-dot" aria-hidden />
             </a>
