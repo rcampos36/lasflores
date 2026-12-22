@@ -11,7 +11,7 @@ export const defaultContact: ContactContent = {
   image: "/hero/atelier-large.jpg",
   imageAlt: "El estudio de Las Flores",
   imageAltEn: "The Las Flores studio",
-  email: "info@lasfloresco.ai",
+  email: "info@lasflorescreativeco.com",
   rows: [
     {
       label: "Un proyecto",

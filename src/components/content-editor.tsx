@@ -141,7 +141,7 @@ function defaultClosing(): ClosingContent {
     ctaEn: "Contact us",
     ctaHref: "/contacto",
     address: ["Las Flores", "Ciudad", "País"],
-    emails: ["info@lasfloresco.ai"],
+    emails: ["info@lasflorescreativeco.com"],
     phone: "",
     legal: "Aviso legal",
     legalEn: "Legal notice",
