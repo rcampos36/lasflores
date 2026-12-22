@@ -197,3 +197,22 @@ export const contactScrollHint = {
   es: "Ver las opciones de contacto",
   en: "See the contact options",
 } as const;
+
+export const emailChooserCopy = {
+  es: {
+    title: "Escríbenos",
+    app: "Mi aplicación de correo",
+    copy: "Copiar dirección",
+    copied: "Dirección copiada",
+    copyFailed: "Selecciona la dirección y cópiala",
+    close: "Cerrar",
+  },
+  en: {
+    title: "Write to us",
+    app: "My email app",
+    copy: "Copy address",
+    copied: "Address copied",
+    copyFailed: "Select the address to copy it",
+    close: "Close",
+  },
+} as const;

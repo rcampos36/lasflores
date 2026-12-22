@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import { ClosingFooter } from "@/components/closing-footer";
+import { EmailLink } from "@/components/email-link";
 import { LocaleProvider, useLocale } from "@/components/locale-provider";
 import { MenuArrow } from "@/components/site-menu";
 import { PageChrome } from "@/components/page-chrome";
@@ -27,10 +28,6 @@ export function ContactPage({ content }: ContactPageProps) {
       <ContactPageInner content={content} />
     </LocaleProvider>
   );
-}
-
-function mailto(email: string, subject: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
 function ContactPageInner({ content }: ContactPageProps) {
@@ -107,11 +104,9 @@ function ContactPageInner({ content }: ContactPageProps) {
           {contact.rows.map((row, index) => {
             return (
               <li key={index}>
-                <a
-                  href={mailto(
-                    contact.email,
-                    en ? row.subjectEn : row.subject,
-                  )}
+                <EmailLink
+                  email={contact.email}
+                  subject={en ? row.subjectEn : row.subject}
                   className="contact-page__row"
                 >
                   <span className="contact-page__num">
@@ -128,7 +123,7 @@ function ContactPageInner({ content }: ContactPageProps) {
                       {en ? row.hintEn : row.hint}
                     </span>
                   </span>
-                </a>
+                </EmailLink>
               </li>
             );
           })}

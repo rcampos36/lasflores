@@ -2552,3 +2552,81 @@ body {
     display: none;
   }
 }
+
+/* —— Email chooser (contact links on computers) —— */
+.email-chooser {
+  width: min(26rem, calc(100vw - 2.5rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1.5rem;
+  background: #f0efeb;
+  color: #0a0a0c;
+}
+
+.email-chooser::backdrop {
+  background: rgb(5 5 5 / 0.6);
+}
+
+.email-chooser__panel {
+  padding: 1.75rem;
+}
+
+.email-chooser__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.email-chooser__head h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.email-chooser__head button {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.5rem;
+  padding: 0.6rem;
+  cursor: pointer;
+}
+
+.email-chooser__address {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.email-chooser ul {
+  margin-top: 1.5rem;
+}
+
+.email-chooser li {
+  border-top: 1px solid rgb(10 10 12 / 0.15);
+}
+
+.email-chooser li > * {
+  display: block;
+  width: 100%;
+  padding-block: 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.email-chooser li > *:hover {
+  color: #3858e9;
+}
+
+.email-chooser :is(a, button):focus-visible {
+  outline: 2px solid #3858e9;
+  outline-offset: 2px;
+}

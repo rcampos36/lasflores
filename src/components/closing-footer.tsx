@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BrandWordmark } from "@/components/brand-wordmark";
+import { EmailLink } from "@/components/email-link";
 import { useLocale } from "@/components/locale-provider";
 import type { ClosingContent, SocialLink } from "@/lib/content";
 import { closingLegal } from "@/lib/i18n";
@@ -40,9 +41,9 @@ export function ClosingFooter({ brandName, closing, socials }: ClosingFooterProp
         </div>
         <div className="closing-section__col">
           {closing.emails.map((email) => (
-            <a key={email} href={`mailto:${email}`}>
+            <EmailLink key={email} email={email}>
               {email}
-            </a>
+            </EmailLink>
           ))}
           {closing.phone ? (
             <a href={`tel:${closing.phone.replace(/\s+/g, "")}`}>
