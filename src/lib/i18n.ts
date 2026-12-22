@@ -192,57 +192,8 @@ export function closingLegal(
   return locale === "en" ? closing.legalEn : closing.legal;
 }
 
-export type ContactRowKind = "project" | "jobs" | "hello";
-
-export const contactCopy = {
-  es: {
-    metaTitle: "Contacto",
-    title: "Contacto",
-    kicker: "Aquí es donde empieza todo",
-    lead: "Sigue el procedimiento con calma.",
-    imageAlt: "El estudio de Las Flores",
-    scrollHint: "Ver las opciones de contacto",
-    rows: {
-      project: {
-        label: "Un proyecto",
-        hint: "/ cuéntanos tu proyecto",
-        subject: "Nuevo proyecto",
-      },
-      jobs: {
-        label: "Candidatura",
-        hint: "/ envíanos tu portafolio",
-        subject: "Candidatura",
-      },
-      hello: {
-        label: "Saber más",
-        hint: "/ o simplemente salúdanos",
-        subject: "Hola Las Flores",
-      },
-    },
-  },
-  en: {
-    metaTitle: "Contact",
-    title: "Contact",
-    kicker: "This is where it all starts",
-    lead: "Follow the procedure calmly.",
-    imageAlt: "The Las Flores studio",
-    scrollHint: "See the contact options",
-    rows: {
-      project: {
-        label: "A project",
-        hint: "/ tell us about your project",
-        subject: "New project",
-      },
-      jobs: {
-        label: "Join us",
-        hint: "/ send us your portfolio",
-        subject: "Application",
-      },
-      hello: {
-        label: "Learn more",
-        hint: "/ or just say hello",
-        subject: "Hello Las Flores",
-      },
-    },
-  },
+/** Fixed interface label; the page's own copy lives in `content.contact` */
+export const contactScrollHint = {
+  es: "Ver las opciones de contacto",
+  en: "See the contact options",
 } as const;

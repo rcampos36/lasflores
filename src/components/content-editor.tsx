@@ -1,8 +1,11 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { defaultContact } from "@/lib/contact-content";
 import type {
   ClosingContent,
+  ContactContent,
+  ContactRow,
   ExpertiseItem,
   ExpertisesContent,
   Project,
@@ -54,6 +57,7 @@ const EDITOR_TABS = [
   { id: "projects", label: "Projects" },
   { id: "expertises", label: "Expertises" },
   { id: "closing", label: "Closing" },
+  { id: "contact", label: "Contact page" },
 ] as const;
 
 type EditorTabId = (typeof EDITOR_TABS)[number]["id"];
@@ -158,6 +162,7 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
   const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
   const expertises = content.expertises ?? defaultExpertises();
   const closing = content.closing ?? defaultClosing();
+  const contact = content.contact ?? defaultContact;
 
   function updateBrand<K extends keyof SiteContent["brand"]>(
     key: K,
@@ -421,6 +426,35 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
     }));
   }
 
+  function updateContact<K extends keyof ContactContent>(
+    key: K,
+    value: ContactContent[K],
+  ) {
+    setContent((current) => ({
+      ...current,
+      contact: { ...(current.contact ?? defaultContact), [key]: value },
+    }));
+  }
+
+  function updateContactRow(
+    index: number,
+    key: keyof ContactRow,
+    value: string,
+  ) {
+    setContent((current) => {
+      const base = current.contact ?? defaultContact;
+      return {
+        ...current,
+        contact: {
+          ...base,
+          rows: base.rows.map((row, i) =>
+            i === index ? { ...row, [key]: value } : row,
+          ),
+        },
+      };
+    });
+  }
+
   async function uploadImage(
     key: string,
     file: File,
@@ -581,7 +615,7 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
         return;
       }
 
-      setMessage("Saved. Refresh the homepage to see changes.");
+      setMessage("Saved. Refresh the site to see changes.");
     });
   }
 
@@ -1499,7 +1533,7 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
 
       {activeTab === "closing" ? (
       <section className="flex flex-col gap-4 rounded-3xl border border-black/8 bg-white/70 p-5 sm:p-6">
-        <h2 className="text-lg tracking-[-0.03em]">Closing / Contact</h2>
+        <h2 className="text-lg tracking-[-0.03em]">Closing / Footer</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Headline (ES) — use line breaks">
             <textarea
@@ -1598,6 +1632,198 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
             />
           </Field>
         </div>
+      </section>
+      ) : null}
+
+      {activeTab === "contact" ? (
+      <section className="flex flex-col gap-4 rounded-3xl border border-black/8 bg-white/70 p-5 sm:p-6">
+        <h2 className="text-lg tracking-[-0.03em]">Contact page</h2>
+
+        <div className="overflow-hidden rounded-2xl border border-black/8 bg-[#e8e6e0]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={contact.image || defaultContact.image}
+            alt={contact.imageAlt}
+            className="h-48 w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <input
+            ref={(node) => {
+              fileInputs.current.contact = node;
+            }}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (file) {
+                void uploadImage("contact", file, (url) =>
+                  updateContact("image", url),
+                );
+              }
+            }}
+          />
+          <button
+            type="button"
+            className={buttonClass}
+            disabled={uploadingKey === "contact"}
+            onClick={() => fileInputs.current.contact?.click()}
+          >
+            {uploadingKey === "contact" ? "Uploading..." : "Replace image"}
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Image alt (ES)">
+            <input
+              className={inputClass}
+              value={contact.imageAlt}
+              onChange={(event) =>
+                updateContact("imageAlt", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Image alt (EN)">
+            <input
+              className={inputClass}
+              value={contact.imageAltEn}
+              onChange={(event) =>
+                updateContact("imageAltEn", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Title (ES)">
+            <input
+              className={inputClass}
+              value={contact.title}
+              onChange={(event) =>
+                updateContact("title", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Title (EN)">
+            <input
+              className={inputClass}
+              value={contact.titleEn}
+              onChange={(event) =>
+                updateContact("titleEn", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Intro line (ES)">
+            <input
+              className={inputClass}
+              value={contact.kicker}
+              onChange={(event) =>
+                updateContact("kicker", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Intro line (EN)">
+            <input
+              className={inputClass}
+              value={contact.kickerEn}
+              onChange={(event) =>
+                updateContact("kickerEn", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Text above the links (ES)">
+            <input
+              className={inputClass}
+              value={contact.lead}
+              onChange={(event) =>
+                updateContact("lead", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Text above the links (EN)">
+            <input
+              className={inputClass}
+              value={contact.leadEn}
+              onChange={(event) =>
+                updateContact("leadEn", event.target.value)
+              }
+            />
+          </Field>
+          <Field label="Email the links open">
+            <input
+              type="email"
+              className={inputClass}
+              value={contact.email}
+              onChange={(event) => updateContact("email", event.target.value)}
+            />
+          </Field>
+        </div>
+
+        {contact.rows.map((row, index) => (
+          <div
+            key={`contact-row-${index}`}
+            className="flex flex-col gap-4 rounded-2xl border border-black/6 p-4"
+          >
+            <p className="text-sm tracking-[0.12em] uppercase opacity-55">
+              Link {String(index + 1).padStart(2, "0")}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Label (ES)">
+                <input
+                  className={inputClass}
+                  value={row.label}
+                  onChange={(event) =>
+                    updateContactRow(index, "label", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Label (EN)">
+                <input
+                  className={inputClass}
+                  value={row.labelEn}
+                  onChange={(event) =>
+                    updateContactRow(index, "labelEn", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Hover text (ES)">
+                <input
+                  className={inputClass}
+                  value={row.hint}
+                  onChange={(event) =>
+                    updateContactRow(index, "hint", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Hover text (EN)">
+                <input
+                  className={inputClass}
+                  value={row.hintEn}
+                  onChange={(event) =>
+                    updateContactRow(index, "hintEn", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Email subject (ES)">
+                <input
+                  className={inputClass}
+                  value={row.subject}
+                  onChange={(event) =>
+                    updateContactRow(index, "subject", event.target.value)
+                  }
+                />
+              </Field>
+              <Field label="Email subject (EN)">
+                <input
+                  className={inputClass}
+                  value={row.subjectEn}
+                  onChange={(event) =>
+                    updateContactRow(index, "subjectEn", event.target.value)
+                  }
+                />
+              </Field>
+            </div>
+          </div>
+        ))}
       </section>
       ) : null}
 

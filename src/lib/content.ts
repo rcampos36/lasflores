@@ -99,6 +99,32 @@ export type ClosingContent = {
   copyright: string;
 };
 
+export type ContactRow = {
+  label: string;
+  labelEn: string;
+  /** Short line shown when hovering the row */
+  hint: string;
+  hintEn: string;
+  /** Subject line of the email the row opens */
+  subject: string;
+  subjectEn: string;
+};
+
+/** Copy, photo and inbox for /contacto */
+export type ContactContent = {
+  title: string;
+  titleEn: string;
+  kicker: string;
+  kickerEn: string;
+  lead: string;
+  leadEn: string;
+  image: string;
+  imageAlt: string;
+  imageAltEn: string;
+  email: string;
+  rows: ContactRow[];
+};
+
 export type SiteContent = {
   brand: {
     name: string;
@@ -112,6 +138,7 @@ export type SiteContent = {
   projects: Project[];
   expertises?: ExpertisesContent;
   closing?: ClosingContent;
+  contact?: ContactContent;
 };
 
 const contentPath = path.join(process.cwd(), "content", "site.json");
@@ -126,6 +153,39 @@ export async function getSiteContent(): Promise<SiteContent> {
 
 export async function saveSiteContent(content: SiteContent): Promise<void> {
   await writeFile(contentPath, `${JSON.stringify(content, null, 2)}\n`, "utf8");
+}
+
+const CONTACT_TEXT_KEYS = [
+  "title",
+  "titleEn",
+  "kicker",
+  "kickerEn",
+  "lead",
+  "leadEn",
+  "image",
+  "imageAlt",
+  "imageAltEn",
+  "email",
+] as const;
+
+const CONTACT_ROW_KEYS = [
+  "label",
+  "labelEn",
+  "hint",
+  "hintEn",
+  "subject",
+  "subjectEn",
+] as const;
+
+function isValidContact(contact: ContactContent | undefined) {
+  if (contact === undefined) return true;
+  return (
+    CONTACT_TEXT_KEYS.every((key) => typeof contact?.[key] === "string") &&
+    Array.isArray(contact.rows) &&
+    contact.rows.every((row) =>
+      CONTACT_ROW_KEYS.every((key) => typeof row?.[key] === "string"),
+    )
+  );
 }
 
 export function isValidSiteContent(value: unknown): value is SiteContent {
@@ -144,6 +204,7 @@ export function isValidSiteContent(value: unknown): value is SiteContent {
     typeof data.listing?.blurbEn === "string" &&
     Array.isArray(data.listing?.items) &&
     Array.isArray(data.projects) &&
+    isValidContact(data.contact) &&
     (data.expertises === undefined ||
       (typeof data.expertises?.title === "string" &&
         typeof data.expertises?.titleEn === "string" &&
