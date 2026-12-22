@@ -1,7 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
+import { isEditor } from "@/lib/edit-auth";
+import { usesOnlineStorage } from "@/lib/online-storage";
 
 const ALLOWED_TYPES = new Set([
   "image/jpeg",
@@ -32,7 +35,45 @@ function extensionFor(type: string, filename: string) {
   }
 }
 
+/** Lets the browser send one image straight to Vercel Blob */
+async function authorizeOnlineUpload(request: Request) {
+  try {
+    const result = await handleUpload({
+      body: (await request.json()) as HandleUploadBody,
+      request,
+      onBeforeGenerateToken: async (pathname) => {
+        if (!pathname.startsWith("uploads/")) throw new Error("Invalid path.");
+        return {
+          allowedContentTypes: [...ALLOWED_TYPES],
+          maximumSizeInBytes: MAX_BYTES,
+          addRandomSuffix: true,
+        };
+      },
+    });
+    return NextResponse.json(result);
+  } catch (error) {
+    console.error("Could not authorize the image upload", error);
+    return NextResponse.json({ error: "Image upload failed." }, { status: 400 });
+  }
+}
+
 export async function POST(request: Request) {
+  if (!(await isEditor())) {
+    return NextResponse.json(
+      { error: "Your login has expired. Log in again in a new tab." },
+      { status: 401 },
+    );
+  }
+
+  if (usesOnlineStorage()) return authorizeOnlineUpload(request);
+
+  if (process.env.VERCEL) {
+    return NextResponse.json(
+      { error: "Online storage isn't connected, so images can't be uploaded." },
+      { status: 503 },
+    );
+  }
+
   const form = await request.formData();
   const file = form.get("file");
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { upload } from "@vercel/blob/client";
 import { useRef, useState, useTransition } from "react";
 import { defaultContact } from "@/lib/contact-content";
 import type {
@@ -15,8 +16,11 @@ import type {
 
 type ContentEditorProps = {
   initialContent: SiteContent;
+  /** Send images straight to Vercel Blob instead of the project folder */
+  onlineStorage: boolean;
 };
 
+const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 const PROJECT_COLORS = ["#bfcbd9", "#b692a0", "#798e7b", "#c5cdd0", "#e19269"];
 const EXPERTISE_COLORS = [
   "#c5cdd0",
@@ -153,7 +157,10 @@ function linesToList(value: string) {
     .filter(Boolean);
 }
 
-export function ContentEditor({ initialContent }: ContentEditorProps) {
+export function ContentEditor({
+  initialContent,
+  onlineStorage,
+}: ContentEditorProps) {
   const [content, setContent] = useState(initialContent);
   const [activeTab, setActiveTab] = useState<EditorTabId>("brand");
   const [message, setMessage] = useState<string | null>(null);
@@ -464,6 +471,21 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
     setUploadingKey(key);
 
     try {
+      if (onlineStorage) {
+        if (file.size > MAX_IMAGE_BYTES) {
+          setMessage("Image must be under 12MB.");
+          return;
+        }
+        const name = file.name.replace(/[^\w.-]+/g, "-");
+        const blob = await upload(`uploads/${name}`, file, {
+          access: "public",
+          handleUploadUrl: "/api/upload",
+        });
+        applyUrl(blob.url);
+        setMessage("Image uploaded. Save changes to keep it on the site.");
+        return;
+      }
+
       const body = new FormData();
       body.append("file", file);
       const response = await fetch("/api/upload", {
@@ -608,10 +630,18 @@ export function ContentEditor({ initialContent }: ContentEditorProps) {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(content),
-      });
+      }).catch(() => null);
+
+      if (!response) {
+        setMessage("Could not reach the site. Check your connection and try again.");
+        return;
+      }
 
       if (!response.ok) {
-        setMessage("Could not save. Check the form and try again.");
+        const data = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        setMessage(data?.error ?? "Could not save. Try again.");
         return;
       }
 

@@ -1,6 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife, cacheTag } from "next/cache";
+import {
+  readOnlineContent,
+  usesOnlineStorage,
+  writeOnlineContent,
+} from "@/lib/online-storage";
 
 export type MenuItem = {
   href: string;
@@ -147,12 +152,22 @@ export async function getSiteContent(): Promise<SiteContent> {
   "use cache";
   cacheLife("max");
   cacheTag("site-content");
-  const raw = await readFile(contentPath, "utf8");
-  return JSON.parse(raw) as SiteContent;
+  return readSiteContent();
+}
+
+/** Uncached, for the editor: it must never start from an old version */
+export async function readSiteContent(): Promise<SiteContent> {
+  const online = usesOnlineStorage() ? await readOnlineContent() : null;
+  return JSON.parse(online ?? (await readFile(contentPath, "utf8"))) as SiteContent;
 }
 
 export async function saveSiteContent(content: SiteContent): Promise<void> {
-  await writeFile(contentPath, `${JSON.stringify(content, null, 2)}\n`, "utf8");
+  const json = `${JSON.stringify(content, null, 2)}\n`;
+  if (usesOnlineStorage()) {
+    await writeOnlineContent(json);
+  } else {
+    await writeFile(contentPath, json, "utf8");
+  }
 }
 
 const CONTACT_TEXT_KEYS = [
