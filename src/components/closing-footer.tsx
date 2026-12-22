@@ -6,6 +6,7 @@ import { EmailLink } from "@/components/email-link";
 import { useLocale } from "@/components/locale-provider";
 import type { ClosingContent, SocialLink } from "@/lib/content";
 import { closingLegal } from "@/lib/i18n";
+import { LEGAL_PATH } from "@/lib/legal-content";
 import { outsideLinkProps } from "@/lib/outside-link";
 
 type ClosingFooterProps = {
@@ -30,6 +31,12 @@ export function ClosingFooter({ brandName, closing, socials }: ClosingFooterProp
     observer.observe(mark);
     return () => observer.disconnect();
   }, []);
+
+  // "#" is the old placeholder, still in content saved from /edit
+  const legalHref =
+    closing.legalHref && closing.legalHref !== "#"
+      ? closing.legalHref
+      : LEGAL_PATH;
 
   return (
     <>
@@ -63,7 +70,7 @@ export function ClosingFooter({ brandName, closing, socials }: ClosingFooterProp
           ))}
         </div>
         <div className="closing-section__col closing-section__col--end">
-          <a href={closing.legalHref} {...outsideLinkProps(closing.legalHref)}>
+          <a href={legalHref} {...outsideLinkProps(legalHref)}>
             {closingLegal(closing, locale)}
           </a>
           <p>{closing.copyright}</p>

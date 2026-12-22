@@ -145,7 +145,7 @@ function defaultClosing(): ClosingContent {
     phone: "",
     legal: "Aviso legal",
     legalEn: "Legal notice",
-    legalHref: "#",
+    legalHref: "/aviso-legal",
     copyright: "Las Flores© 2026",
   };
 }

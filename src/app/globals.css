@@ -2630,3 +2630,64 @@ body {
   outline: 2px solid #3858e9;
   outline-offset: 2px;
 }
+
+/* —— Privacy and legal notice —— */
+.legal-page__title {
+  font-size: clamp(3.2rem, 12vw, 8.5rem);
+}
+
+.legal-page__updated {
+  margin-top: 1.5rem;
+}
+
+.legal-page__section {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid #0a0a0c;
+}
+
+.legal-page__section h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.legal-page__blocks {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 42rem;
+}
+
+.legal-page__blocks h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.legal-page__blocks p {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
+}
+
+.legal-page__blocks p + p {
+  margin-top: 0.85rem;
+}
+
+.legal-page__blocks a {
+  color: #3858e9;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+@media (min-width: 1024px) {
+  .legal-page__section {
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+  }
+}
