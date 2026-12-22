@@ -7,6 +7,7 @@ import { useLocale } from "@/components/locale-provider";
 import { MenuArrow } from "@/components/site-menu";
 import type { MenuItem } from "@/lib/content";
 import { menuLabel } from "@/lib/i18n";
+import { outsideLinkProps } from "@/lib/outside-link";
 
 type PageChromeProps = {
   brandName: string;
@@ -83,6 +84,7 @@ export function PageChrome({ brandName, menu, crumb, menuId }: PageChromeProps) 
                     <li key={item.href}>
                       <a
                         href={absoluteHref(item.href)}
+                        {...outsideLinkProps(item.href)}
                         className="site-menu-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] hover:bg-black/5"
                         onClick={() => setMenuOpen(false)}
                       >

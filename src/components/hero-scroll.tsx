@@ -34,6 +34,7 @@ import {
   projectTags,
 } from "@/lib/i18n";
 import { armProjectBoot } from "@/lib/project-boot";
+import { outsideLinkProps } from "@/lib/outside-link";
 import {
   coverSectionJump,
   coverThenNavigate,
@@ -804,6 +805,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  {...outsideLinkProps(item.href)}
                   className="site-menu-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] hover:bg-black/5"
                   onClick={() => {
                     menuOpenRef.current = false;
@@ -919,6 +921,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                         <li key={item.label}>
                           <a
                             href={item.href}
+                            {...outsideLinkProps(item.href)}
                             className="text-[0.68rem] tracking-[0.16em] text-[#3858E9] uppercase transition-opacity hover:opacity-55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3858E9]"
                           >
                             {item.label}
@@ -1320,7 +1323,11 @@ function HeroScrollInner({ content }: HeroScrollProps) {
               </span>
             ))}
           </h2>
-          <a href={closing.ctaHref} className="closing-section__cta">
+          <a
+            href={closing.ctaHref}
+            {...outsideLinkProps(closing.ctaHref)}
+            className="closing-section__cta"
+          >
             <span>{closingCtaText}</span>
             <span className="closing-section__cta-dot" aria-hidden />
           </a>

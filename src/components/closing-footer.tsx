@@ -5,6 +5,7 @@ import { BrandWordmark } from "@/components/brand-wordmark";
 import { useLocale } from "@/components/locale-provider";
 import type { ClosingContent, SocialLink } from "@/lib/content";
 import { closingLegal } from "@/lib/i18n";
+import { outsideLinkProps } from "@/lib/outside-link";
 
 type ClosingFooterProps = {
   brandName: string;
@@ -51,13 +52,19 @@ export function ClosingFooter({ brandName, closing, socials }: ClosingFooterProp
         </div>
         <div className="closing-section__col">
           {socials.map((item) => (
-            <a key={item.label} href={item.href}>
+            <a
+              key={item.label}
+              href={item.href}
+              {...outsideLinkProps(item.href)}
+            >
               {item.label}
             </a>
           ))}
         </div>
         <div className="closing-section__col closing-section__col--end">
-          <a href={closing.legalHref}>{closingLegal(closing, locale)}</a>
+          <a href={closing.legalHref} {...outsideLinkProps(closing.legalHref)}>
+            {closingLegal(closing, locale)}
+          </a>
           <p>{closing.copyright}</p>
         </div>
       </footer>

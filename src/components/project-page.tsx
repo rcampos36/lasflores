@@ -18,6 +18,7 @@ import {
   projectRoles,
   projectTags,
 } from "@/lib/i18n";
+import { outsideLinkProps } from "@/lib/outside-link";
 import { armProjectBoot, clearProjectBootOverlay } from "@/lib/project-boot";
 
 type BootPhase = "hold" | "exit" | "done";
@@ -208,9 +209,7 @@ function ProjectPageInner({ content, project }: ProjectPageProps) {
             <a
               href={ctaHref}
               className="project-page__cta"
-              {...(/^https?:\/\//.test(ctaHref)
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
+              {...outsideLinkProps(ctaHref)}
             >
               <span>{ctaLabel}</span>
               <span className="project-page__cta-dot" aria-hidden />

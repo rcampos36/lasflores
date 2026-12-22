@@ -4,6 +4,7 @@ import { LanguageToggle } from "@/components/language-toggle";
 import { useLocale } from "@/components/locale-provider";
 import type { MenuItem } from "@/lib/content";
 import { menuLabel } from "@/lib/i18n";
+import { outsideLinkProps } from "@/lib/outside-link";
 
 type SiteMenuProps = {
   items: MenuItem[];
@@ -35,6 +36,7 @@ export function SiteMenu({ items }: SiteMenuProps) {
             <li key={item.href}>
               <a
                 href={item.href}
+                {...outsideLinkProps(item.href)}
                 className="site-menu-link inline-flex items-center text-[0.95rem] font-medium tracking-[-0.015em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0a0a0c] lg:text-[clamp(0.85rem,0.95vw,1rem)]"
               >
                 <span className="site-menu-dot-slot" aria-hidden>
