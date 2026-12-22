@@ -1193,7 +1193,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                               alt={imageAlt}
                               fill
                               sizes="45vw"
-                              className="expertise-panel__img object-cover object-center"
+                              className="expertise-panel__img object-cover object-[center_25%]"
                             />
                           ) : null}
                         </div>
@@ -1257,7 +1257,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                         className="expertise-mobile__panel"
                       >
                         <div
-                          className="expertise-mobile__media relative aspect-[4/3] overflow-hidden"
+                          className="expertise-mobile__media relative aspect-[4/5] overflow-hidden sm:aspect-square"
                           style={{ backgroundColor: item.color }}
                         >
                           {item.image ? (
@@ -1266,7 +1266,7 @@ function HeroScrollInner({ content }: HeroScrollProps) {
                               alt={imageAlt}
                               fill
                               sizes="100vw"
-                              className="object-cover"
+                              className="object-cover object-[center_25%]"
                             />
                           ) : null}
                         </div>
