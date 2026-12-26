@@ -38,6 +38,12 @@ const bootSplashScript = `
 })();
 `;
 
+const googleTagScript = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -50,6 +56,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {bootSplashScript}
         </Script>
         {children}
+        {/* Production only, so local work isn't counted as visits */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script id="google-tag-init">{googleTagScript}</Script>
+            <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-MBHFFKQN" />
+          </>
+        )}
       </body>
     </html>
   );

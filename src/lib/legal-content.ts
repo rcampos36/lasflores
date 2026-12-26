@@ -22,7 +22,7 @@ type LegalCopy = {
 export const legalCopy: Record<Locale, LegalCopy> = {
   es: {
     title: "Aviso legal",
-    updated: "Última actualización: 22 de diciembre de 2026",
+    updated: "Última actualización: 25 de diciembre de 2026",
     sections: [
       {
         id: "privacidad",
@@ -39,19 +39,20 @@ export const legalCopy: Record<Locale, LegalCopy> = {
             paragraphs: [
               "Este sitio no tiene formularios ni cuentas para visitantes. Solo recibimos los datos que tú decides enviarnos cuando nos escribes o nos llamas: tu nombre, tu correo o teléfono y lo que nos cuentes.",
               "Nuestro proveedor de alojamiento registra datos técnicos de cada visita, como la dirección IP, el navegador y la página solicitada, para que el sitio funcione y sea seguro.",
+              "Google Analytics nos muestra cómo se usa el sitio: las páginas vistas, los clics en enlaces externos, el tipo de dispositivo y la ubicación aproximada.",
             ],
           },
           {
             heading: "Para qué los usamos",
             paragraphs: [
-              "Usamos tus datos para responderte, preparar propuestas, gestionar un proyecto o valorar una candidatura. No los vendemos ni los usamos para publicidad.",
+              "Usamos tus datos para responderte, preparar propuestas, gestionar un proyecto o valorar una candidatura, y las estadísticas de visitas para mejorar el sitio. No los vendemos ni los usamos para publicidad.",
               "Lo hacemos porque nos lo pides al contactarnos y por nuestro interés legítimo en atender los mensajes y mantener el sitio seguro.",
             ],
           },
           {
             heading: "Con quién los compartimos",
             paragraphs: [
-              "Los tratan los proveedores que necesitamos para trabajar: Vercel, que aloja el sitio, y Hostinger, que gestiona nuestro correo. Pueden procesar datos en otros países. También podríamos compartirlos si la ley nos obliga.",
+              "Los tratan los proveedores que necesitamos para trabajar: Vercel, que aloja el sitio; Hostinger, que gestiona nuestro correo; y Google, que mide las visitas. Pueden procesar datos en otros países. También podríamos compartirlos si la ley nos obliga.",
             ],
           },
           {
@@ -63,7 +64,8 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           {
             heading: "Cookies y almacenamiento",
             paragraphs: [
-              "No usamos cookies de publicidad ni de análisis. El sitio guarda en tu navegador el idioma que eliges, solo para recordarlo en tu próxima visita. Puedes borrarlo desde los ajustes del navegador.",
+              "Usamos cookies de Google Analytics para medir las visitas. Puedes bloquearlas o borrarlas desde los ajustes del navegador. No usamos cookies de publicidad.",
+              "El sitio también guarda en tu navegador el idioma que eliges, solo para recordarlo en tu próxima visita. Puedes borrarlo desde los ajustes del navegador.",
               "Existe una cookie de sesión que solo se usa cuando nuestro equipo entra a editar el sitio.",
             ],
           },
@@ -116,7 +118,7 @@ export const legalCopy: Record<Locale, LegalCopy> = {
   },
   en: {
     title: "Legal notice",
-    updated: "Last updated: December 22, 2026",
+    updated: "Last updated: December 25, 2026",
     sections: [
       {
         id: "privacidad",
@@ -133,19 +135,20 @@ export const legalCopy: Record<Locale, LegalCopy> = {
             paragraphs: [
               "This site has no forms or visitor accounts. We only receive what you choose to send when you write or call us: your name, your email or phone number, and whatever you tell us.",
               "Our hosting provider records technical data about each visit, such as the IP address, the browser and the page requested, to keep the site working and secure.",
+              "Google Analytics shows us how the site is used: pages viewed, clicks on outside links, type of device and approximate location.",
             ],
           },
           {
             heading: "How we use it",
             paragraphs: [
-              "We use your data to reply to you, prepare proposals, run a project or consider a job application. We don't sell it or use it for advertising.",
+              "We use your data to reply to you, prepare proposals, run a project or consider a job application, and visit statistics to improve the site. We don't sell it or use it for advertising.",
               "We do this because you ask us to when you get in touch, and because we have a legitimate interest in answering messages and keeping the site secure.",
             ],
           },
           {
             heading: "Who we share it with",
             paragraphs: [
-              "It is handled by the providers we need to do our work: Vercel, which hosts the site, and Hostinger, which runs our email. They may process data in other countries. We may also share it if the law requires us to.",
+              "It is handled by the providers we need to do our work: Vercel, which hosts the site; Hostinger, which runs our email; and Google, which measures visits. They may process data in other countries. We may also share it if the law requires us to.",
             ],
           },
           {
@@ -157,7 +160,8 @@ export const legalCopy: Record<Locale, LegalCopy> = {
           {
             heading: "Cookies and storage",
             paragraphs: [
-              "We don't use advertising or analytics cookies. The site saves the language you choose in your browser, only to remember it on your next visit. You can clear it in your browser settings.",
+              "We use Google Analytics cookies to measure visits. You can block or delete them in your browser settings. We don't use advertising cookies.",
+              "The site also saves the language you choose in your browser, only to remember it on your next visit. You can clear it in your browser settings.",
               "There is one session cookie, used only when our team logs in to edit the site.",
             ],
           },
